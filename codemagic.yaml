@@ -6,7 +6,7 @@ workflows:
     scripts:
       - name: Build Dumper.dylib
         script: |
-          xcodebuild -project Dumper.xcodeproj -scheme Dumper -configuration Release \
+          xcodebuild -project Dumper.xcodeproj -target Dumper -configuration Release \
             -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CONFIGURATION_BUILD_DIR="$PWD/build" build
