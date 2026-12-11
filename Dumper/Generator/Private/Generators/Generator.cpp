@@ -85,10 +85,8 @@ void Generator::InitEngineCore()
 	 *     return Start;
 	 * });
 	 */
-	int32 GNamesOff = FindOffsetByIDAPatterns({
-		{"? ? ? ? 29 01 15 91 28 21 08 8B", 0}, // HOK: World
-	}, "GNames");
-	FName::Init(GNamesOff, FName::EOffsetOverrideType::GNames, true, "NGR");
+	int32 GNamesOff = 0x0A09AEF0; // CodeV v1.26.0 FNamePool
+	FName::Init(GNamesOff, FName::EOffsetOverrideType::GNames, true);
 	Off::Init();
 	PropertySizes::Init();
 	Off::InSDK::ProcessEvent::InitPE(); //Must be at this position, relies on offsets initialized in Off::Init()
