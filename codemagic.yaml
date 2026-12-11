@@ -1,3 +1,4 @@
+# C:\Users\roblo\OneDrive\Documents\gemini\iOS-Dumper-7\codemagic.yaml
 workflows:
   build-ios-dumper-7:
     name: Build iOS-Dumper-7 (arm64)
@@ -9,6 +10,7 @@ workflows:
           xcodebuild -project Dumper.xcodeproj -target Dumper -configuration Release \
             -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            DEAD_CODE_STRIPPING=NO GCC_OPTIMIZATION_LEVEL=0 \
             CONFIGURATION_BUILD_DIR="$PWD/build" build
           codesign -f -s - build/Dumper.dylib
     artifacts:
